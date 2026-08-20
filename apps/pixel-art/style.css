@@ -1,0 +1,317 @@
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-text-muted: #595959;
+  --color-link: #1a56db;
+  --color-link-hover: #1e429f;
+  --color-border: #e5e5e5;
+  --color-surface: #f7f7f7;
+
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Malgun Gothic", sans-serif;
+
+  --content-max-width: 42rem;
+  --line-height-body: 1.7;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+
+  /* editor-specific */
+  --canvas-border: #cfcfcf;
+  --grid-line: rgba(0, 0, 0, 0.12);
+  --checker-a: #f0f0f0;
+  --checker-b: #dcdcdc;
+  --swatch-border: #cfcfcf;
+  --swatch-selected-ring: #1a56db;
+  --btn-pressed-bg: #1a56db;
+  --btn-pressed-text: #ffffff;
+}
+
+[data-theme="dark"] {
+  --color-bg: #14141a;
+  --color-text: #e6e6e6;
+  --color-text-muted: #a0a0a8;
+  --color-link: #7aa7ff;
+  --color-link-hover: #a6c4ff;
+  --color-border: #2a2a33;
+  --color-surface: #1c1c24;
+
+  --canvas-border: #3a3a44;
+  --grid-line: rgba(255, 255, 255, 0.14);
+  --checker-a: #24242c;
+  --checker-b: #2e2e38;
+  --swatch-border: #3a3a44;
+  --swatch-selected-ring: #7aa7ff;
+  --btn-pressed-bg: #7aa7ff;
+  --btn-pressed-text: #14141a;
+}
+
+/* Pure-CSS fallback for JS-disabled environments: respect system preference
+   when the inline anti-FOUC script hasn't been able to set data-theme. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg: #14141a;
+    --color-text: #e6e6e6;
+    --color-text-muted: #a0a0a8;
+    --color-link: #7aa7ff;
+    --color-link-hover: #a6c4ff;
+    --color-border: #2a2a33;
+    --color-surface: #1c1c24;
+
+    --canvas-border: #3a3a44;
+    --grid-line: rgba(255, 255, 255, 0.14);
+    --checker-a: #24242c;
+    --checker-b: #2e2e38;
+    --swatch-border: #3a3a44;
+    --swatch-selected-ring: #7aa7ff;
+    --btn-pressed-bg: #7aa7ff;
+    --btn-pressed-text: #14141a;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: var(--line-height-body);
+  font-size: 1rem;
+}
+
+a {
+  color: var(--color-link);
+}
+
+a:hover {
+  color: var(--color-link-hover);
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+#theme-toggle {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 1.2rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+#theme-toggle:hover {
+  border-color: var(--color-link);
+}
+
+.container {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-2);
+}
+
+.editor-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.editor-header {
+  width: 100%;
+}
+
+.editor-header h1 {
+  margin: 0 0 var(--space-1);
+  font-size: 1.8rem;
+}
+
+.instructions {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.editor-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.canvas-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+#pixel-canvas {
+  width: min(92vw, 320px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  touch-action: none;
+  image-rendering: pixelated;
+  border: 1px solid var(--canvas-border);
+  border-radius: 4px;
+  background: var(--color-surface);
+  cursor: crosshair;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  width: min(92vw, 320px);
+  text-align: left;
+}
+
+.current-color-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.current-color-label {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.current-color-chip {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--swatch-border);
+}
+
+.palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.swatch {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 6px;
+  border: 2px solid var(--swatch-border);
+  cursor: pointer;
+  padding: 0;
+}
+
+.swatch:hover {
+  border-color: var(--color-link);
+}
+
+.swatch.selected {
+  border-color: var(--swatch-selected-ring);
+  box-shadow: 0 0 0 2px var(--swatch-selected-ring);
+  transform: scale(1.1);
+}
+
+.custom-color-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.custom-color-label {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+#custom-color {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 2px;
+  border: 2px solid var(--swatch-border);
+  border-radius: 6px;
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.tools-row,
+.actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  width: 100%;
+}
+
+.btn {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  border-color: var(--color-link);
+}
+
+.tool-btn[aria-pressed="true"] {
+  background: var(--btn-pressed-bg);
+  color: var(--btn-pressed-text);
+  border-color: var(--btn-pressed-bg);
+}
+
+.btn-primary {
+  background: var(--color-link);
+  color: #ffffff;
+  border-color: var(--color-link);
+}
+
+.btn-primary:hover {
+  background: var(--color-link-hover);
+  border-color: var(--color-link-hover);
+}
+
+.actions-row {
+  flex: 1 1 100%;
+}
+
+@media (max-width: 380px) {
+  .editor-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .instructions {
+    font-size: 0.8rem;
+  }
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>픽셀 아트 에디터 — My Blog</title>
+  <script>
+    (function () {
+      var stored = localStorage.getItem('theme');
+      var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="../../index.html">← My Blog</a>
+    <button id="theme-toggle" type="button" aria-label="Toggle dark mode">🌓</button>
+  </header>
+
+  <main class="container editor-container">
+    <div class="editor-header">
+      <h1>픽셀 아트 에디터</h1>
+      <p class="instructions">칸을 클릭하거나 드래그해서 칠하세요. 모바일에서는 터치 후 드래그하세요.</p>
+    </div>
+
+    <div class="editor-layout">
+      <div class="canvas-wrap">
+        <canvas id="pixel-canvas" width="320" height="320"></canvas>
+      </div>
+
+      <div class="controls">
+        <div class="current-color-row">
+          <span class="current-color-label">현재 색상</span>
+          <span id="current-color-chip" class="current-color-chip"></span>
+        </div>
+
+        <div id="palette" class="palette" role="group" aria-label="색상 팔레트"></div>
+
+        <div class="custom-color-row">
+          <label for="custom-color" class="custom-color-label">커스텀 색상</label>
+          <input type="color" id="custom-color" value="#ff0000">
+        </div>
+
+        <div class="tools-row" role="group" aria-label="도구">
+          <button id="tool-draw" class="btn tool-btn" type="button" aria-pressed="true">🖌 붓</button>
+          <button id="tool-erase" class="btn tool-btn" type="button" aria-pressed="false">🧹 지우개</button>
+        </div>
+
+        <div class="actions-row">
+          <button id="clear-btn" class="btn" type="button">전체 지우기</button>
+          <button id="save-btn" class="btn btn-primary" type="button">PNG로 저장</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="theme-toggle.js" defer></script>
+  <script src="editor.js" defer></script>
+</body>
+</html>
