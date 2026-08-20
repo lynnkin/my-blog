@@ -1,0 +1,365 @@
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-text-muted: #595959;
+  --color-link: #1a56db;
+  --color-border: #e5e5e5;
+  --color-surface: #f7f7f7;
+
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Malgun Gothic", sans-serif;
+
+  --content-max-width: 28rem;
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+
+  --board-bg: #bbada0;
+  --cell-bg: rgba(238, 228, 218, 0.35);
+
+  --tile-2-bg: #eee4da;
+  --tile-2-text: #776e65;
+  --tile-4-bg: #ede0c8;
+  --tile-4-text: #776e65;
+  --tile-8-bg: #f2b179;
+  --tile-8-text: #f9f6f2;
+  --tile-16-bg: #f59563;
+  --tile-16-text: #f9f6f2;
+  --tile-32-bg: #f67c5f;
+  --tile-32-text: #f9f6f2;
+  --tile-64-bg: #f65e3b;
+  --tile-64-text: #f9f6f2;
+  --tile-128-bg: #edcf72;
+  --tile-128-text: #f9f6f2;
+  --tile-256-bg: #edcc61;
+  --tile-256-text: #f9f6f2;
+  --tile-512-bg: #edc850;
+  --tile-512-text: #f9f6f2;
+  --tile-1024-bg: #edc53f;
+  --tile-1024-text: #f9f6f2;
+  --tile-2048-bg: #edc22e;
+  --tile-2048-text: #f9f6f2;
+
+  --overlay-bg: rgba(255, 255, 255, 0.85);
+}
+
+[data-theme="dark"] {
+  --color-bg: #14141a;
+  --color-text: #e6e6e6;
+  --color-text-muted: #a0a0a8;
+  --color-link: #7aa7ff;
+  --color-border: #2a2a33;
+  --color-surface: #1c1c24;
+
+  --board-bg: #2a2a33;
+  --cell-bg: rgba(255, 255, 255, 0.06);
+
+  --tile-2-bg: #3a3a45;
+  --tile-2-text: #e6e6e6;
+  --tile-4-bg: #454550;
+  --tile-4-text: #e6e6e6;
+  --tile-8-bg: #b0703f;
+  --tile-8-text: #f9f6f2;
+  --tile-16-bg: #b8622e;
+  --tile-16-text: #f9f6f2;
+  --tile-32-bg: #c14e29;
+  --tile-32-text: #f9f6f2;
+  --tile-64-bg: #c93f1e;
+  --tile-64-text: #f9f6f2;
+  --tile-128-bg: #b89a3e;
+  --tile-128-text: #f9f6f2;
+  --tile-256-bg: #bd9932;
+  --tile-256-text: #f9f6f2;
+  --tile-512-bg: #c2972a;
+  --tile-512-text: #f9f6f2;
+  --tile-1024-bg: #c7961f;
+  --tile-1024-text: #f9f6f2;
+  --tile-2048-bg: #cc9414;
+  --tile-2048-text: #f9f6f2;
+
+  --overlay-bg: rgba(20, 20, 26, 0.85);
+}
+
+/* Pure-CSS fallback for JS-disabled environments: respect system preference
+   when the inline anti-FOUC script hasn't been able to set data-theme. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg: #14141a;
+    --color-text: #e6e6e6;
+    --color-text-muted: #a0a0a8;
+    --color-link: #7aa7ff;
+    --color-border: #2a2a33;
+    --color-surface: #1c1c24;
+
+    --board-bg: #2a2a33;
+    --cell-bg: rgba(255, 255, 255, 0.06);
+
+    --tile-2-bg: #3a3a45;
+    --tile-2-text: #e6e6e6;
+    --tile-4-bg: #454550;
+    --tile-4-text: #e6e6e6;
+    --tile-8-bg: #b0703f;
+    --tile-8-text: #f9f6f2;
+    --tile-16-bg: #b8622e;
+    --tile-16-text: #f9f6f2;
+    --tile-32-bg: #c14e29;
+    --tile-32-text: #f9f6f2;
+    --tile-64-bg: #c93f1e;
+    --tile-64-text: #f9f6f2;
+    --tile-128-bg: #b89a3e;
+    --tile-128-text: #f9f6f2;
+    --tile-256-bg: #bd9932;
+    --tile-256-text: #f9f6f2;
+    --tile-512-bg: #c2972a;
+    --tile-512-text: #f9f6f2;
+    --tile-1024-bg: #c7961f;
+    --tile-1024-text: #f9f6f2;
+    --tile-2048-bg: #cc9414;
+    --tile-2048-text: #f9f6f2;
+
+    --overlay-bg: rgba(20, 20, 26, 0.85);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+.container {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-2);
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+}
+
+.app-title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+#new-game,
+#theme-toggle {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0 var(--space-2);
+}
+
+#theme-toggle {
+  padding: 0;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+#new-game:hover,
+#theme-toggle:hover {
+  border-color: var(--color-link);
+}
+
+.scoreboard {
+  display: flex;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+}
+
+.score-box {
+  flex: 1;
+  background: var(--board-bg);
+  border-radius: 8px;
+  padding: 0.5rem;
+  text-align: center;
+  color: #f9f6f2;
+}
+
+.score-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  opacity: 0.8;
+}
+
+.score-value {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.board-wrap {
+  position: relative;
+  width: min(92vw, 420px);
+  margin: 0 auto;
+}
+
+.board {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 0.6rem;
+  background: var(--board-bg);
+  border-radius: 8px;
+  padding: 0.6rem;
+  touch-action: none;
+  user-select: none;
+}
+
+.cell {
+  position: relative;
+  background: var(--cell-bg);
+  border-radius: 6px;
+}
+
+.tile {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 1.6rem;
+  background: var(--tile-2-bg);
+  color: var(--tile-2-text);
+  animation: tile-appear 0.12s ease-out;
+}
+
+.tile.tile-len-3 {
+  font-size: 1.3rem;
+}
+
+.tile.tile-len-4 {
+  font-size: 1.05rem;
+}
+
+.tile.tile-new {
+  animation: tile-appear 0.15s ease-out;
+}
+
+.tile.tile-merged {
+  animation: tile-pop 0.15s ease-out;
+}
+
+@keyframes tile-appear {
+  from {
+    transform: scale(0.5);
+    opacity: 0.5;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes tile-pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.tile[data-value="2"] { background: var(--tile-2-bg); color: var(--tile-2-text); }
+.tile[data-value="4"] { background: var(--tile-4-bg); color: var(--tile-4-text); }
+.tile[data-value="8"] { background: var(--tile-8-bg); color: var(--tile-8-text); }
+.tile[data-value="16"] { background: var(--tile-16-bg); color: var(--tile-16-text); }
+.tile[data-value="32"] { background: var(--tile-32-bg); color: var(--tile-32-text); }
+.tile[data-value="64"] { background: var(--tile-64-bg); color: var(--tile-64-text); }
+.tile[data-value="128"] { background: var(--tile-128-bg); color: var(--tile-128-text); }
+.tile[data-value="256"] { background: var(--tile-256-bg); color: var(--tile-256-text); }
+.tile[data-value="512"] { background: var(--tile-512-bg); color: var(--tile-512-text); }
+.tile[data-value="1024"] { background: var(--tile-1024-bg); color: var(--tile-1024-text); }
+.tile[data-value="2048"],
+.tile[data-value="2048+"] { background: var(--tile-2048-bg); color: var(--tile-2048-text); }
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  background: var(--overlay-bg);
+  border-radius: 8px;
+  text-align: center;
+  padding: var(--space-2);
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay-message {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.overlay-actions {
+  display: flex;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.overlay-actions button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--board-bg);
+  color: #f9f6f2;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0 var(--space-2);
+}
+
+.overlay-actions button.hidden {
+  display: none;
+}
+
+.instructions {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  margin-top: var(--space-2);
+}
+
+@media (min-width: 640px) {
+  .app-title {
+    font-size: 2.25rem;
+  }
+}
