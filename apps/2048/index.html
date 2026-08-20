@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2048 — My Blog</title>
+  <script>
+    (function () {
+      var stored = localStorage.getItem('theme');
+      var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="../../index.html">← My Blog</a>
+    <button id="theme-toggle" type="button" aria-label="Toggle dark mode">🌓</button>
+  </header>
+
+  <main class="container game-container">
+    <div class="game-header">
+      <h1>2048</h1>
+      <div class="scores">
+        <div class="score-box">
+          <span class="score-label">SCORE</span>
+          <span id="score" class="score-value">0</span>
+        </div>
+        <div class="score-box">
+          <span class="score-label">BEST</span>
+          <span id="best" class="score-value">0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls-row">
+      <p class="instructions">방향키로 타일을 이동하세요. 모바일에서는 스와이프하세요.</p>
+      <button id="new-game" class="btn btn-new-game" type="button">새 게임</button>
+    </div>
+
+    <div class="board-wrap">
+      <div id="board" class="board">
+        <div class="board-bg" id="board-bg"></div>
+        <div class="board-tiles" id="board-tiles"></div>
+      </div>
+      <div id="overlay" class="overlay hidden">
+        <p id="overlay-message" class="overlay-message"></p>
+        <button id="overlay-btn" class="btn btn-new-game" type="button"></button>
+      </div>
+    </div>
+  </main>
+
+  <script src="theme-toggle.js" defer></script>
+  <script src="game.js" defer></script>
+</body>
+</html>

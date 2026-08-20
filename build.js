@@ -7,6 +7,7 @@ const { renderTemplate } = require('./lib/template');
 const POSTS_DIR = path.join(__dirname, 'posts');
 const TEMPLATES_DIR = path.join(__dirname, 'templates');
 const STATIC_DIR = path.join(__dirname, 'static');
+const APPS_DIR = path.join(__dirname, 'apps');
 const OUTPUT_DIR = path.join(__dirname, 'dist');
 
 function formatDate(dateStr) {
@@ -99,6 +100,12 @@ function build() {
   buildPostPages(posts);
   buildIndexPage(posts);
   fs.cpSync(STATIC_DIR, OUTPUT_DIR, { recursive: true });
+  if (fs.existsSync(APPS_DIR)) {
+    fs.cpSync(APPS_DIR, path.join(OUTPUT_DIR, 'apps'), {
+      recursive: true,
+      filter: (src) => !src.endsWith('.md'),
+    });
+  }
 
   console.log(`Built ${posts.length} posts -> dist/`);
 }
