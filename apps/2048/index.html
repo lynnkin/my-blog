@@ -6,7 +6,8 @@
   <title>2048 — My Blog</title>
   <script>
     (function () {
-      var stored = localStorage.getItem('theme');
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (e) {}
       var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       document.documentElement.setAttribute('data-theme', theme);
     })();
@@ -45,10 +46,11 @@
         <div class="board-tiles" id="board-tiles"></div>
       </div>
       <div id="overlay" class="overlay hidden">
-        <p id="overlay-message" class="overlay-message"></p>
+        <p id="overlay-message" class="overlay-message" role="status" aria-live="assertive"></p>
         <button id="overlay-btn" class="btn btn-new-game" type="button"></button>
       </div>
     </div>
+    <div id="status" class="sr-only" aria-live="polite"></div>
   </main>
 
   <script src="theme-toggle.js" defer></script>

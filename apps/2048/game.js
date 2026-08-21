@@ -4,9 +4,23 @@
   var SIZE = 4;
   var BEST_KEY = '2048-best';
 
+  function readBest() {
+    try {
+      return Number(localStorage.getItem(BEST_KEY)) || 0;
+    } catch (e) {
+      return 0;
+    }
+  }
+
+  function saveBest(value) {
+    try {
+      localStorage.setItem(BEST_KEY, String(value));
+    } catch (e) {}
+  }
+
   var board = createEmptyBoard();
   var score = 0;
-  var best = Number(localStorage.getItem(BEST_KEY)) || 0;
+  var best = readBest();
   var gameOver = false;
   var won = false;
   var overlayVisible = false;
@@ -16,7 +30,7 @@
   var newSet = new Set();    // "r,c" of cells that were newly spawned this move
 
   var boardEl, boardBgEl, boardTilesEl, overlayEl, overlayMessageEl, overlayBtnEl;
-  var scoreEl, bestEl, newGameBtn;
+  var scoreEl, bestEl, newGameBtn, statusEl;
 
   function createEmptyBoard() {
     var b = [];
@@ -168,7 +182,7 @@
     score += result.gained;
     if (score > best) {
       best = score;
-      localStorage.setItem(BEST_KEY, String(best));
+      saveBest(best);
     }
 
     newSet = new Set();
@@ -177,6 +191,7 @@
 
     updateScoreDisplay();
     render();
+    announceStatus(result.gained > 0 ? '점수 ' + result.gained + '점 획득, 총점 ' + score + '점' : '이동함, 총점 ' + score + '점');
 
     if (!won && boardHasValue(2048)) {
       won = true;
@@ -243,6 +258,10 @@
   function updateScoreDisplay() {
     scoreEl.textContent = String(score);
     bestEl.textContent = String(best);
+  }
+
+  function announceStatus(message) {
+    if (statusEl) statusEl.textContent = message;
   }
 
   function showOverlay(mode) {
@@ -357,6 +376,7 @@
     scoreEl = document.getElementById('score');
     bestEl = document.getElementById('best');
     newGameBtn = document.getElementById('new-game');
+    statusEl = document.getElementById('status');
 
     buildBoardBackground();
 

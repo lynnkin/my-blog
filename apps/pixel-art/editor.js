@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var canvas = document.getElementById('pixel-canvas');
   var ctx = canvas.getContext('2d');
+  var statusEl = document.getElementById('status');
   var paletteEl = document.getElementById('palette');
   var customColorInput = document.getElementById('custom-color');
   var currentColorChip = document.getElementById('current-color-chip');
@@ -32,6 +33,11 @@ document.addEventListener('DOMContentLoaded', function () {
   var gridLineColor = '';
   var checkerA = '';
   var checkerB = '';
+  var cursorColor = '';
+
+  var cursorCol = 0;
+  var cursorRow = 0;
+  var cursorVisible = false;
 
   function getCssVar(name) {
     return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -41,6 +47,11 @@ document.addEventListener('DOMContentLoaded', function () {
     gridLineColor = getCssVar('--grid-line') || 'rgba(0,0,0,0.12)';
     checkerA = getCssVar('--checker-a') || '#f0f0f0';
     checkerB = getCssVar('--checker-b') || '#dcdcdc';
+    cursorColor = getCssVar('--swatch-selected-ring') || '#1a56db';
+  }
+
+  function announce(message) {
+    if (statusEl) statusEl.textContent = message;
   }
 
   function drawCellChecker(context, col, row) {
@@ -73,6 +84,12 @@ document.addEventListener('DOMContentLoaded', function () {
     ctx.strokeStyle = gridLineColor;
     ctx.lineWidth = 1;
     ctx.strokeRect(x + 0.5, y + 0.5, CELL - 1, CELL - 1);
+
+    if (cursorVisible && row === cursorRow && col === cursorCol) {
+      ctx.strokeStyle = cursorColor;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x + 1, y + 1, CELL - 2, CELL - 2);
+    }
   }
 
   function drawAll() {
@@ -211,6 +228,53 @@ document.addEventListener('DOMContentLoaded', function () {
 
   canvas.addEventListener('pointerup', endDraw);
   canvas.addEventListener('pointercancel', endDraw);
+
+  function moveCursor(deltaCol, deltaRow) {
+    cursorCol = Math.max(0, Math.min(SIZE - 1, cursorCol + deltaCol));
+    cursorRow = Math.max(0, Math.min(SIZE - 1, cursorRow + deltaRow));
+    drawAll();
+    announce('행 ' + (cursorRow + 1) + ', 열 ' + (cursorCol + 1));
+  }
+
+  canvas.addEventListener('focus', function () {
+    cursorVisible = true;
+    drawAll();
+    announce('행 ' + (cursorRow + 1) + ', 열 ' + (cursorCol + 1) + '. 방향키로 이동, Enter나 Space로 칠하기');
+  });
+
+  canvas.addEventListener('blur', function () {
+    cursorVisible = false;
+    drawAll();
+  });
+
+  canvas.addEventListener('keydown', function (e) {
+    switch (e.key) {
+      case 'ArrowUp':
+        e.preventDefault();
+        moveCursor(0, -1);
+        break;
+      case 'ArrowDown':
+        e.preventDefault();
+        moveCursor(0, 1);
+        break;
+      case 'ArrowLeft':
+        e.preventDefault();
+        moveCursor(-1, 0);
+        break;
+      case 'ArrowRight':
+        e.preventDefault();
+        moveCursor(1, 0);
+        break;
+      case 'Enter':
+      case ' ':
+        e.preventDefault();
+        paintCell(cursorRow * SIZE + cursorCol);
+        announce((currentTool === 'erase' ? '지움' : '칠함') + ', 행 ' + (cursorRow + 1) + ', 열 ' + (cursorCol + 1));
+        break;
+      default:
+        break;
+    }
+  });
 
   customColorInput.addEventListener('input', function () {
     currentColor = customColorInput.value;

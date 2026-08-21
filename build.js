@@ -15,7 +15,17 @@ function formatDate(dateStr) {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
+    timeZone: 'UTC',
   }).format(new Date(dateStr));
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 function loadPosts() {
@@ -43,7 +53,7 @@ function loadPosts() {
 
 function renderHead(pageTitle, assetPrefix) {
   const template = fs.readFileSync(path.join(TEMPLATES_DIR, 'partials', 'head.html'), 'utf-8');
-  return renderTemplate(template, { PAGE_TITLE: pageTitle, ASSET_PREFIX: assetPrefix });
+  return renderTemplate(template, { PAGE_TITLE: escapeHtml(pageTitle), ASSET_PREFIX: assetPrefix });
 }
 
 function renderHeader(assetPrefix) {
@@ -60,8 +70,8 @@ function buildPostPages(posts) {
       HEAD: renderHead(post.title, assetPrefix),
       HEADER: renderHeader(assetPrefix),
       ASSET_PREFIX: assetPrefix,
-      TITLE: post.title,
-      DATE: post.displayDate,
+      TITLE: escapeHtml(post.title),
+      DATE: escapeHtml(post.displayDate),
       CONTENT: post.html,
     });
     fs.writeFileSync(path.join(OUTPUT_DIR, 'posts', `${post.slug}.html`), page, 'utf-8');
@@ -75,9 +85,9 @@ function buildIndexPage(posts) {
   const postListHtml = posts
     .map(
       (post) => `      <li class="post-item">
-        <a href="posts/${post.slug}.html">${post.title}</a>
-        <time datetime="${post.date}">${post.displayDate}</time>
-        <p>${post.description}</p>
+        <a href="posts/${encodeURIComponent(post.slug)}.html">${escapeHtml(post.title)}</a>
+        <time datetime="${escapeHtml(post.date)}">${escapeHtml(post.displayDate)}</time>
+        <p>${escapeHtml(post.description)}</p>
       </li>`
     )
     .join('\n');
